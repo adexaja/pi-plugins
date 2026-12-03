@@ -1,14 +1,41 @@
 {
   "name": "@adexaja/pi-extra-mermaid",
-  "version": "0.0.1",
-  "type": "module",
+  "version": "0.0.2",
   "description": "Render Mermaid diagrams as images in the Pi TUI.",
+  "keywords": [
+    "diagram",
+    "mermaid",
+    "pi",
+    "pi-coding-agent",
+    "pi-extension",
+    "pi-package"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adexaja/pi-plugins",
+    "directory": "packages/extra/pi-extra-mermaid"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
   "main": "./src/index.ts",
-  "files": ["src", "README.md", "LICENSE"],
-  "keywords": ["pi", "pi-coding-agent", "pi-extension", "pi-package", "mermaid", "diagram"],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
     "@mermaid-js/mermaid-cli": "^12.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.3"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "*",
@@ -16,23 +43,9 @@
     "@earendil-works/pi-tui": "*",
     "typebox": "*"
   },
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org/"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/adexaja/pi-plugins",
-    "directory": "packages/extra/pi-extra-mermaid"
-  },
-  "scripts": {
-    "typecheck": "tsc --noEmit"
-  },
-  "devDependencies": {
-    "@types/node": "^22.13.0",
-    "typescript": "^5.8.3"
-  },
   "pi": {
-    "extensions": ["./src/index.ts"]
+    "extensions": [
+      "./src/index.ts"
+    ]
   }
 }
