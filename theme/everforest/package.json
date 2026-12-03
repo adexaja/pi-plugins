@@ -1,0 +1,19 @@
+{
+  "name": "@adexaja/pi-theme-everforest",
+  "version": "1.0.0",
+  "description": "Everforest dark theme for Pi.",
+  "files": ["everforest.json", "README.md"],
+  "keywords": ["pi", "pi-package", "pi-theme", "everforest", "theme"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adexaja/pi-plugins",
+    "directory": "theme/everforest"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "pi": {
+    "themes": ["./everforest.json"]
+  }
+}
