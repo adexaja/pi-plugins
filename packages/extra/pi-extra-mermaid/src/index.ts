@@ -95,22 +95,24 @@ export default function (pi: ExtensionAPI) {
   pi.registerTool({
     name: "render_mermaid",
     label: "Render Mermaid",
-    description: "Render Mermaid source as an image in Pi's TUI. Use when the user asks you to create and show a Mermaid diagram.",
-    promptSnippet: "Render Mermaid source as an image in the Pi TUI",
+    description: "Render Mermaid source as an image in the conversation. Use when the user asks you to create and show a Mermaid diagram.",
+    promptSnippet: "Render Mermaid source as an image in the conversation",
     promptGuidelines: [
-      "Use render_mermaid after creating Mermaid source when the user asks to see or render the diagram.",
+      "Use render_mermaid after creating Mermaid source to return the diagram inline in the conversation when the user asks to see it.",
     ],
     parameters: Type.Object({
       source: Type.String({ description: "Complete Mermaid diagram source code" }),
     }),
     async execute(_toolCallId, params, signal, _onUpdate, ctx) {
-      if (ctx.mode !== "tui") {
-        return { content: [{ type: "text", text: "Rendering Mermaid images requires Pi's interactive TUI." }], details: {}, isError: true };
-      }
       try {
         const png = await renderMermaid(params.source, undefined, "diagram.mmd", ctx.cwd, signal);
-        await showMermaid(png, "diagram.mmd", ctx);
-        return { content: [{ type: "text", text: "Rendered and displayed the Mermaid diagram in Pi." }], details: {} };
+        return {
+          content: [
+            { type: "image", data: png.toString("base64"), mimeType: "image/png" },
+            { type: "text", text: "Rendered Mermaid diagram." },
+          ],
+          details: {},
+        };
       } catch (error) {
         return { content: [{ type: "text", text: `Could not render Mermaid: ${renderError(error)}` }], details: {}, isError: true };
       }

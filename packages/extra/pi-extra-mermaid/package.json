@@ -1,7 +1,7 @@
 {
   "name": "@adexaja/pi-extra-mermaid",
   "version": "0.0.2",
-  "description": "Render Mermaid diagrams as images in the Pi TUI.",
+  "description": "Render Mermaid diagrams as inline images in Pi conversations.",
   "keywords": [
     "diagram",
     "mermaid",
