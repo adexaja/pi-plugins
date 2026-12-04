@@ -28,6 +28,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

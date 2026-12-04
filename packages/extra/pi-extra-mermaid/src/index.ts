@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { createRequire } from "node:module";
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { Image } from "@earendil-works/pi-tui";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
+import { showMermaid } from "./preview.ts";
 
 const execFileAsync = promisify(execFile);
 const extensionRequire = createRequire(import.meta.url);
@@ -59,29 +59,6 @@ async function renderMermaid(
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
-}
-
-async function showMermaid(png: Buffer, filename: string, ctx: ExtensionContext): Promise<void> {
-  await ctx.ui.custom((_tui, theme, keybindings, done) => {
-    const image = new Image(png.toString("base64"), "image/png", {
-      fallbackColor: (text) => theme.fg("dim", text),
-    }, {
-      filename,
-      maxWidthCells: 120,
-      maxHeightCells: 40,
-    });
-    return {
-      render(width: number) {
-        return [...image.render(width), theme.fg("dim", "Esc to close")];
-      },
-      handleInput(data: string) {
-        if (keybindings.matches(data, "tui.select.cancel")) done(undefined);
-      },
-      invalidate() {
-        image.invalidate();
-      },
-    };
-  });
 }
 
 function renderError(error: unknown): string {
